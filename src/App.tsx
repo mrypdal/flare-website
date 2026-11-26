@@ -6,10 +6,11 @@ import Team from './components/Team';
 import Meeting from './components/Meeting';
 import Sponsors from './components/Sponsors';
 import AvailabilityPoll from './components/AvailabilityPoll';
+import RegistrationForm from './components/RegistrationForm';
 import './App.css';
 
 function App() {
-  const [showPoll, setShowPoll] = useState(false);
+  const [activeView, setActiveView] = useState<'home' | 'poll' | 'register'>('home');
   const [initialApril, setInitialApril] = useState<number | null>(null);
   const [initialMay, setInitialMay] = useState<number | null>(null);
   const [initialName, setInitialName] = useState<string>('');
@@ -19,6 +20,7 @@ function App() {
     const aprilParam = params.get('april');
     const mayParam = params.get('may');
     const pollParam = params.get('poll');
+    const registerParam = params.get('register');
     const nameParam = params.get('name');
 
     if (aprilParam && [1, 2, 3].includes(Number(aprilParam))) {
@@ -32,13 +34,21 @@ function App() {
     }
 
     if (
+      registerParam === '1' ||
+      window.location.hash === '#register' ||
+      window.location.pathname.includes('register') ||
+      window.location.pathname.includes('registration')
+    ) {
+      setActiveView('register');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (
       pollParam === '1' ||
       aprilParam ||
       mayParam ||
       window.location.hash === '#poll' ||
       window.location.pathname.includes('availability')
     ) {
-      setShowPoll(true);
+      setActiveView('poll');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, []);
@@ -47,13 +57,20 @@ function App() {
     <>
       <Navbar />
       <main>
-        {showPoll ? (
+        {activeView === 'register' ? (
+          <RegistrationForm
+            onClose={() => {
+              setActiveView('home');
+              window.history.replaceState({}, '', window.location.pathname);
+            }}
+          />
+        ) : activeView === 'poll' ? (
           <AvailabilityPoll
             initialApril={initialApril}
             initialMay={initialMay}
             initialName={initialName}
             onClose={() => {
-              setShowPoll(false);
+              setActiveView('home');
               window.history.replaceState({}, '', window.location.pathname);
             }}
           />
@@ -63,8 +80,8 @@ function App() {
             <ProjectDescription />
             <Team />
             <Meeting
-              onOpenPoll={() => {
-                setShowPoll(true);
+              onOpenRegister={() => {
+                setActiveView('register');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
