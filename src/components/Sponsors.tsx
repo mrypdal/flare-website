@@ -14,28 +14,11 @@ export default function Sponsors() {
           <div className="sponsor-card glass">
             <h3 className="sponsor-tier">Main Sponsors</h3>
             <div className="logo-container" style={{ gap: '40px', flexDirection: 'row', maxWidth: '500px' }}>
-              {/* J&J logo from local downloads (hidden until contract is signed) */}
-              <div 
-                style={{ 
-                  width: '150px', 
-                  height: '80px', 
-                  backgroundColor: '#e2e8f0', 
-                  borderRadius: '8px', 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'center',
-                  color: '#64748b',
-                  fontSize: '0.9rem',
-                  fontWeight: 500
-                }}
-              >
-                Pending
-              </div>
-              {/* <img 
+              <img 
                 src="/logos/johnson-johnson-logo.svg" 
                 alt="Johnson & Johnson Logo" 
                 className="sponsor-logo" 
-              /> */}
+              />
               <img 
                 src="/logos/logo_Harbitz.png" 
                 alt="Harbitz Logo" 
